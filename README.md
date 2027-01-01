@@ -122,5 +122,4 @@ PDF Documents → Text Extraction → Text Chunking → Embeddings → Qdrant Ve
 This project is currently configured for local execution using Ollama and Qdrant. Cloud deployment requires cloud-accessible model and vector database services.
 
 ## Author
-
-Developed as a personal Generative AI / RAG project.
+Yukthesh Motepalli
