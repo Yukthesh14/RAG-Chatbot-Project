@@ -5,5 +5,4 @@ langchain-ollama
 langchain-qdrant
 langchain-core
 qdrant-client
-langfuse
 pypdf
