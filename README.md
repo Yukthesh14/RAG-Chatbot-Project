@@ -123,3 +123,7 @@ This project is currently configured for local execution using Ollama and Qdrant
 
 ## Author
 Yukthesh Motepalli
+
+## Application Preview
+
+![RAG Q&A Chatbot](images/Rag-chatbot-demo.png)
