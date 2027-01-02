@@ -1,4 +1,3 @@
-
 import streamlit as st
 
 from langchain_ollama import ChatOllama, OllamaEmbeddings
@@ -211,6 +210,9 @@ except Exception as e:
     connection_status = False
     st.error(f"Connection error: {e}")
 
+# INITIALIZE CHAT
+if "messages" not in st.session_state:
+    st.session_state.messages = []
 
 # SIDEBAR
 with st.sidebar:
@@ -238,16 +240,16 @@ with st.sidebar:
 
     st.markdown("---")
 
-    if st.button("🗑️ Clear Chat", use_container_width=True):
+    if st.button(
+    "🗑️ Clear Chat",
+    use_container_width=True,
+    key="clear_chat"
+):
         st.session_state.messages = []
         st.rerun()
 
     st.caption("Powered by Ollama • LangChain • Qdrant")
 
-
-# INITIALIZE CHAT
-if "messages" not in st.session_state:
-    st.session_state.messages = []
 
 
 # DASHBOARD
@@ -427,4 +429,4 @@ PDF CONTEXT:
 
                 except Exception as e:
                     st.error(f"Error: {e}")
- 
+
