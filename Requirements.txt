@@ -4,6 +4,6 @@ langchain-community
 langchain-ollama
 langchain-qdrant
 langchain-core
+langchain-text-splitters
 qdrant-client
-langfuse
 pypdf

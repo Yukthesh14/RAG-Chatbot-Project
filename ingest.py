@@ -1,5 +1,5 @@
 from langchain_community.document_loaders import PyPDFLoader
-from langchain_text_splitters import RecursiveCharacterTextSplitter  # 1.x path
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_ollama import OllamaEmbeddings
 from langchain_qdrant import QdrantVectorStore
 from qdrant_client import QdrantClient
@@ -18,12 +18,21 @@ if not client.collection_exists(COLLECTION):
         vectors_config=VectorParams(size=768, distance=Distance.COSINE),
     )
 
-splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=150)
-vs = QdrantVectorStore(client=client, collection_name=COLLECTION, embedding=embeddings)
+splitter = RecursiveCharacterTextSplitter(
+    chunk_size=1000,
+    chunk_overlap=150
+)
+
+vs = QdrantVectorStore(
+    client=client,
+    collection_name=COLLECTION,
+    embedding=embeddings
+)
 
 for fname in os.listdir(PDF_FOLDER):
-    if not fname.endswith(".pdf"):
+    if not fname.lower().endswith(".pdf"):
         continue
+
     print(f"Loading {fname}...")
     docs = PyPDFLoader(os.path.join(PDF_FOLDER, fname)).load()
     chunks = splitter.split_documents(docs)
